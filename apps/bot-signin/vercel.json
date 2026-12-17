@@ -1,0 +1,19 @@
+{
+  "buildCommand": "node write-config.cjs",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/auth/callback", "destination": "/index.html" },
+    { "source": "/auth/app.js", "destination": "/app.js" },
+    { "source": "/auth/config.js", "destination": "/config.js" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-store" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "no-referrer" }
+      ]
+    }
+  ]
+}
