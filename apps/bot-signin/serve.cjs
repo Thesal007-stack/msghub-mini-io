@@ -43,6 +43,7 @@ const {
   startUrlForClient,
   ENTRA_CALLBACK_PATH,
   kongOriginForOidcCallback,
+  supabasePublicOrigin,
   authCallbackUrl,
 } = require("./env-public.cjs");
 
@@ -91,13 +92,24 @@ function handleEntraCallback(req, res, env, u) {
 }
 
 function kongAuthCallbackUrl(env, query) {
-  const origin = kongOriginForOidcCallback(env) || "http://127.0.0.1:8000";
+  const origin = kongOriginForOidcCallback(env) || supabasePublicOrigin(env);
+  if (!origin) {
+    return "";
+  }
   return origin.replace(/\/+$/, "") + "/functions/v1/msghub-auth-callback" + (query || "");
 }
 
 function proxyAuthCallback(req, res, env) {
   const u = new URL(req.url, "http://127.0.0.1");
-  const target = new URL(kongAuthCallbackUrl(env, u.search));
+  const callbackUrl = kongAuthCallbackUrl(env, u.search);
+  if (!callbackUrl) {
+    res.writeHead(503, { "Content-Type": "text/plain; charset=utf-8" });
+    res.end(
+      "Auth callback proxy: set MSGHUB_PUBLIC_FUNCTIONS_URL or BOT_OIDC_KONG in env (no default localhost Kong).",
+    );
+    return;
+  }
+  const target = new URL(callbackUrl);
   const lib = target.protocol === "https:" ? https : http;
   const headers = { ...req.headers, host: target.host };
   delete headers.connection;

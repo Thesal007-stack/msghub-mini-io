@@ -12,9 +12,8 @@
   var MSG_SERVER =
     "Sign-in server is not ready. Ask devops to deploy msghub-mini-app-start.";
   var MSG_SERVER_LOCAL =
-    "Sign-in backend is not reachable (often Kong after a functions restart, or start_url " +
-    "points at a LAN IP instead of http://127.0.0.1:8000). Run: docker compose restart kong functions. " +
-    "Reload this page and check /config.js start_url.";
+    "Sign-in backend is not reachable. Reload and check /config.js start_url matches your deployed API " +
+    "(MSGHUB_PUBLIC_FUNCTIONS_URL or BOT_MINIAPP_START_URL).";
   var MSG_DENIED = "Telegram could not verify this session. Close and tap Sign in again from the bot.";
   var MSG_UNREACHABLE =
     "Cannot reach the sign-in service right now. Close this window, wait a moment, then tap Sign in with WingBank from the bot again.";
@@ -137,7 +136,7 @@
         }
         if (status >= 500 || body.indexOf("entrypoint") !== -1) {
           var hint = isLocal && status
-            ? " (HTTP " + status + "). Check /config.js start_url uses http://127.0.0.1:8000."
+            ? " (HTTP " + status + "). Check /config.js start_url points at your API."
             : "";
           showStatus((isLocal ? MSG_SERVER_LOCAL : MSG_SERVER) + hint);
           return;
