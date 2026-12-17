@@ -17,7 +17,7 @@
     "Reload this page and check /config.js start_url.";
   var MSG_DENIED = "Telegram could not verify this session. Close and tap Sign in again from the bot.";
   var MSG_UNREACHABLE =
-    "Cannot reach the sign-in service right now. Close this window, wait a moment, then tap Sign in with Microsoft from the bot again.";
+    "Cannot reach the sign-in service right now. Close this window, wait a moment, then tap Sign in with WingBank from the bot again.";
 
   function $(id) {
     return document.getElementById(id);
